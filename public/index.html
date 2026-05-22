@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English SRS</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1a1a1a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-title" content="English SRS" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="app">
+
+  <header>
+    <div class="header-inner">
+      <span class="logo">English SRS</span>
+      <button class="icon-btn" onclick="openSettings()" aria-label="Configuración">⚙</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" id="tab-study"  onclick="switchTab('study')">Estudiar</button>
+    <button class="tab"        id="tab-import" onclick="switchTab('import')">Importar</button>
+    <button class="tab"        id="tab-deck"   onclick="switchTab('deck')">Mazo</button>
+  </nav>
+
+  <section id="sec-study" class="sec active">
+    <div class="stats">
+      <div class="stat"><div class="stat-label">Para hoy</div><div class="stat-num" id="s-due">0</div></div>
+      <div class="stat"><div class="stat-label">Total</div><div class="stat-num" id="s-total">0</div></div>
+      <div class="stat"><div class="stat-label">Dominadas</div><div class="stat-num" id="s-mastered">0</div></div>
+    </div>
+    <div id="study-area"></div>
+  </section>
+
+  <section id="sec-import" class="sec">
+    <div class="pad">
+      <p class="desc">Pega el texto de tu historia en inglés. La IA extraerá el vocabulario clave y lo traducirá automáticamente al español.</p>
+      <div id="no-key-notice" class="notice" style="display:none;">
+        ⚠ Necesitas una API key de Google Gemini (gratis) para importar historias.
+        <a onclick="openSettings()">Configurar →</a>
+      </div>
+      <textarea id="story-input" placeholder="Paste your English story here..."></textarea>
+      <button class="btn btn-primary full" id="btn-extract" onclick="extractVocab()">
+        <span id="btn-txt">✦ Extraer vocabulario</span>
+      </button>
+      <div id="import-msg" class="msg"></div>
+      <div id="preview-area"></div>
+    </div>
+  </section>
+
+  <section id="sec-deck" class="sec">
+    <div class="deck-bar">
+      <span id="deck-count" class="muted">0 tarjetas</span>
+      <button class="btn btn-danger-sm" onclick="clearDeck()">Limpiar mazo</button>
+    </div>
+    <div id="deck-list"></div>
+  </section>
+
+</div>
+
+<div id="modal" class="modal-overlay" onclick="closeSettings(event)">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2>Configuración</h2>
+      <button class="icon-btn" onclick="closeSettings()">✕</button>
+    </div>
+    <div class="modal-body">
+      <label class="field-label">API Key de Google Gemini</label>
+      <p class="field-hint">
+        Obtén tu clave gratis en
+        <a href="https://aistudio.google.com" target="_blank">aistudio.google.com</a>
+        → Get API key → Create API key
+      </p>
+      <input type="password" id="api-key-input" placeholder="AIza..." autocomplete="off" />
+      <button class="btn btn-primary full" onclick="saveKey()" style="margin-top:12px;">Guardar</button>
+      <div id="key-msg" class="msg"></div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
